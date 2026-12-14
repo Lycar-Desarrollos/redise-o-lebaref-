@@ -515,6 +515,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const resumenFechaHora = document.getElementById('resumenFechaHora');
   const mensajeEstado = document.getElementById('mensajeEstadoVisita');
   const inputArchivos = document.getElementById('archivoImagenes');
+  const inputCamara = document.getElementById('archivoCamara');
   const nombreArchivos = document.getElementById('nombreArchivos');
 
   const meses = [
@@ -744,8 +745,8 @@ document.addEventListener("DOMContentLoaded", () => {
     mostrarConfirmacionCita(fechaTexto, horaSeleccionada);
   });
 
-  inputArchivos?.addEventListener('change', () => {
-    const nuevos = Array.from(inputArchivos.files || []);
+  function manejarArchivosSeleccionados(input) {
+    const nuevos = Array.from(input.files || []);
     if (!nuevos.length) return;
 
     const maxBytes = 10 * 1024 * 1024;
@@ -765,10 +766,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     actualizarTextoArchivos();
-    inputArchivos.value = '';
+    input.value = '';
 
     if (rechazados.length) {
       alert(`Superan el límite de 10 MB: ${rechazados.map((f) => f.name).join(', ')}`);
     }
-  });
+  }
+
+  inputArchivos?.addEventListener('change', () => manejarArchivosSeleccionados(inputArchivos));
+  inputCamara?.addEventListener('change', () => manejarArchivosSeleccionados(inputCamara));
 })();
