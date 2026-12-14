@@ -171,10 +171,178 @@ document.addEventListener("DOMContentLoaded", () => {
         "Iluminación interior, exterior y de emergencia",
         "Sistemas de tierras físicas y pararrayos"
       ],
-      catalogo: null
+      catalogo: {
+        tituloCatalogo: "Electricidad en Baja & Media Tensión", 
+        subtituloCatalogo: "Soluciones integrales de energía para la industria, el comercio y desarrollos inmobiliarios. Ejecución de subestaciones, tableros de potencia, redes de distribución subterráneas y aéreas, plantas de respaldo y cumplimiento del Código de Red bajo la NOM-001-SEDE.",
+          items:[ {
+            codigo:"Elec.01",
+            titulo:"Diagnóstico & Mantenimiento a Transformadores y Subestaciones",
+            descripcion:"Suministro, montaje, pruebas predictivas y mantenimiento preventivo/correctivo a subestaciones compactas y tipo pedestal. Diagnóstico integral a transformadores secos y sumergidos en aceite dieléctrico.",
+            puntos:[
+              "Pruebas físico-químicas de aceite dieléctrico y cromatografía de gases",
+              "Pruebas de Megger (resistencia de aislamiento) y relación de transformación",
+              "Filtrado, secado y desgasificado de aceite dieléctrico en sitio",
+              "Mantenimiento a cuchillas seccionadoras, apartarrayos y fusibles"
+
+            ] 
+          },
+           {
+            codigo:"Elec.02",
+            titulo:"Tableros de Distribución & Centros de Control (CCM)",
+            descripcion:"Armado e instalación de tableros generales de distribución (TGD), centros de control de motores (CCM), interruptores electromagnéticos y breakers termomagnéticos.",
+            puntos:[
+              "Balanceo de fases y cálculo de capacidad interruptiva",
+              "Gabinetes NEMA 1, 3R, 4X y 12 para ambientes hostiles",
+              "Supresores de picos transitorios (TVSS / SPD)",
+              "Canalizaciones en electroducto, charola de aluminio y conduit"
+            ]       
+              },
+            {
+              codigo:"Elec.03",
+              titulo:"Plantas de Emergencia & Transferencias Automáticas",
+              descripcion:"Generadores eléctricos a diésel y gas para respaldo crítico. Tableros de transferencia automática (ATS) con conmutación en milisegundos para evitar interrupciones en procesos continuos.",
+              puntos:[
+                "Dimensionamiento de potencia de arranque (kVA/kW)",
+                "Casetas acústicas y silenciadores de grado hospitalario",
+                "Sistemas de almacenamiento y trasvase de combustible",
+                "Monitoreo remoto de batería, temperatura y nivel de diésel"
+              ] 
+            },
+            {
+              codigo:"Elec.04",
+              titulo:"Sistemas de Puesta a Tierra & Pararrayos",
+              descripcion:"Mallas de tierra física y sistemas de protección contra descargas atmosféricas. Medición de resistividad de suelo, soldadura exotérmica y electrodos certificados.",
+              puntos:[
+                "Medición con telurómetro y entrega de constancia certificada",
+                "Puntas de pararrayos piezoeléctricas y tipo Franklin",
+                "Puntas de pararrayos piezoeléctricas y tipo Franklin",
+                "Puntas de pararrayos piezoeléctricas y tipo Franklin"
+              ]
+            },
+            {
+              codigo:"Elec.05",
+              titulo:"Alumbrado Industrial & Eficiencia Lumínica",
+              descripcion:"Proyectos de iluminación LED para naves industriales, almacenes, vialidades y oficinas. Cálculos fotométricos en DIALux, sistemas de control inteligente y sensores de presencia.",
+              puntos:[
+                 "Luminarias tipo High Bay herméticas IP65/IP66",
+                 "Alumbrado de emergencia con baterías integradas",
+                 "Ahorros superiores al 60% frente a aditivos metálicos",
+                 "Cumplimiento con niveles de lux según la NOM-025-STPS"
+              ]
+            },
+            
+            {
+              codigo:"Elec.06",
+              titulo:"Calidad de la Energía & Termografía Infrarroja",
+              descripcion:"Diagnóstico predictivo mediante cámaras termográficas calibradas para detectar puntos calientes y falsos contactos. Análisis de armónicos y corrección de factor de potencia con bancos de capacitores.",
+              puntos:[
+                "Dictamen termográfico con imágenes térmicas y recomendaciones",
+                "Bancos de capacitores automáticos fijos y variables",
+                "Filtros de armónicos activos y pasivos",
+                "Eliminación de penalizaciones por bajo factor de potencia"
+              ]
+            }
+
+        ]
+      }
     },
 
+    hidrosanitario:{
+     codigo:"ESPECIALIDAD 03",
+     etiqueta:"Especialidad Hidráulica // Fluidos & Drenaje",
+     titulo:"Instalaciones Hidrosanitarias & Redes Hidráulicas",
+     resumen:"Ingeniería de fluidos para el suministro confiable de agua potable, manejo eficiente de aguas residuales y pluviales, sistemas hidroneumáticos de presión constante y redes de protección contra incendio para edificaciones e industrias.",
+     imagen:"logo-lebaref/fluidos-drenajes.jpg",
+     altImagen:"Tuberias de hidrodrenajes",
+     botonCotizacion:"SOLICITAR COTIZACIÓN FLUIDOS→",
+     highlights:[
+       "Redes Agua Potable & Grado Alimenticio",
+       "Bombeo Presión Constante VFD",
+       "Contra Incendio (NFPA 13/14)",
+       "Pruebas Hidrostáticas Certificadas",
+     ],
+      servicios: [
+        "Agua potable, aguas residuales y pluviales",
+        "Sistemas hidroneumáticos de presión constante y redes de protección contra incendio para edificaciones e industrias."
 
+      ],
+      catalogo: {
+        tituloCatalogo:"Soluciones Hidrosanitarias y de Bombeo",
+        subtituloCatalogo:"Materiales de máxima durabilidad (cobre, Tuboplus, CPVC, polietileno de alta densidad termofusionado y fierro fundido) con pruebas de presión registradas.",
+        items:[
+          {
+           codigo:"Hidro.01",
+           titulo:"Sistemas de Bombeo Hidroneumático",
+           descripcion:"Equipos hidroneumáticos con variadores de frecuencia (VFD) para mantener presión uniforme sin importar la demanda simultánea. Tanques precargados con membrana y bombas centrífugas multietapas.",
+           puntos:[
+            "Bombas sumergibles y de superficie de marcas líderes",
+            "Alternancia y simultaneidad automática programada",
+            "Reducción de golpe de ariete con válvulas anticipadoras",
+            "Ahorro de energía mediante variación de velocidad",
+
+           ]
+          },
+           {
+            codigo:"Hidro.02",
+            titulo:"Redes de Agua Potable Fría & Caliente",
+            descripcion:"Tendido e interconexión de líneas hidráulicas en polipropileno copolímero (PPR/Tuboplus), cobre tipo M y L, y tubería galvanizada. Sistemas centrales de calentamiento y recirculación forzada.",
+           puntos:[
+            "Termofusión y soldadura de alta pureza",
+            "Boilers comerciales, bombas de calor y colectores solares",
+            "Aislamiento térmico en tubería de agua caliente (Armaflex)",
+            "Válvulas reguladoras de presión y check de retención"
+           ]
+          },
+          {
+            codigo:"Hidro.03",
+            titulo:"Drenaje Sanitario, Pluvial & Cárcamos",
+            descripcion:"Canalización de aguas negras y pluviales por gravedad y bombeo. Diseño de pendientes exactas, registros sanitarios herméticos, bajadas pluviales y cárcamos de rebombeo con trituradores.",
+            puntos:[
+              "Tubería PVC sanitario norma, PEAD corrugado y Fo.Fo.",
+              "Trampas de grasa para cocinas y comedores industriales",
+              "Trampas de grasa para cocinas y comedores industriales",
+              "Trampas de grasa para cocinas y comedores industriales"
+            ]
+          },
+          {
+            codigo:"Hidro.04",
+            titulo:"Redes Hidráulicas Contra Incendio (PCI)",
+            descripcion:"Instalación de tubería de acero al carbón cedula 40 ranurada y roscada para sistemas de protección contra fuego. Gabinetes con manguera, tomas siamesas y rociadores automáticos (sprinklers).",
+            puntos:[
+              "Cuartos de bombas contra incendio listadas UL / FM",
+              "Bomba principal diésel, eléctrica y bomba sostenedora Jockey",
+               "Rociadores de respuesta rápida tipo pendent y upright",
+               "Cumplimiento con estándares NFPA 13, 14, 20 y NOM-002-STPS"
+            ]
+          },
+          {
+            codigo:"Hidro.05",
+            titulo:"Plantas de Tratamiento & Suavizadores",
+            descripcion:"Acondicionamiento y purificación de agua. Filtros de lecho profundo, carbón activado, trenes de suavización con resina catiónica para calderas y ósmosis inversa para procesos críticos.",
+            puntos:[
+              "Eliminación de dureza de agua y sarro en tuberías",
+              "Sistemas de cloración y desinfección ultravioleta (UV)",
+              "Plantas de tratamiento de aguas residuales (PTAR) modulares",
+              "Reutilización de agua tratada para riego y sanitarios"
+            ]
+          },
+          {
+            codigo:"Hidro.06",
+            titulo:"Muebles Sanitarios & Grifería Institucional",
+            descripcion:"Suministro y colocación de muebles de baño institucionales de alto tránsito con fluxómetros mecánicos y de sensor infrarrojo para ahorro de agua y máxima higiene.",
+           puntos:[
+            "Inodoros y mingitorios secos o de bajo consumo (0.5 a 4.8 L)",
+            "Fluxómetros Sloan, Helvex y marcas certificadas",
+            "Grifería electrónica libre de contacto",
+            "Muebles adaptados para personas con discapacidad (accesibilidad)"
+           ]
+          }
+  
+        ]
+      }
+
+
+    },
          
     ti: {
       codigo: "ESPECIALIDAD 04",
@@ -196,7 +364,82 @@ document.addEventListener("DOMContentLoaded", () => {
         "CCTV, videovigilancia y control de acceso",
         "Soporte técnico y continuidad operativa"
       ],
-      catalogo: null
+      catalogo: {
+        tituloCatalogo:"Soluciones que Abarca Nuestra División TI",
+        subtituloCatalogo:"Desarrollamos soluciones extremo a extremo con componentes homologados, orden riguroso en peinado de cables, memorias técnicas y documentación para auditoría.",
+        items:[
+          {
+            codigo:"Ti.01",
+            titulo:"Desarrollo de Software a la Medida & Apps Móviles",
+            descripcion:"Creación de plataformas web corporativas, aplicaciones móviles para iOS y Android, sistemas de control operativo (ERP/CRM) adaptados a sus procesos de negocio e integración fluida de APIs.",
+            puntos:[
+              "Plataformas web modernas y paneles de control empresarial",
+              "Apps móviles nativas y multiplataforma (iOS & Android)",
+              "Sistemas ERP, CRM y automatización de procesos internos",
+              "Arquitectura escalable, segura y código auditado"
+            ]
+
+          },
+          {
+            codigo:"Ti.02",
+            titulo:"Cableado Estructurado & Fibra Óptica",
+            descripcion:"Tendido, conectorización y peinado normado de cableado UTP/FTP en Categorías 6, 6A y 7. Enlaces troncales de fibra óptica monomodo y multimodo con certificación reflectométrica (OTDR) y Fluke.",
+            puntos:[
+              "Certificación punto a punto con reporte Fluke Networks",
+              "Enlaces de fibra monomodo y multimodo (OM3, OM4, OS2)",
+              "Peinado técnico y rotulado según estándar TIA-606",
+              "Peinado técnico y rotulado según estándar TIA-606"
+
+            ]
+          },
+          {
+            codigo:"Ti.03",
+            titulo:"Seguridad Electrónica & CCTV con Analítica IA",
+            descripcion:"Sistemas de videovigilancia IP de alta resolución (4K/Full HD) con analítica embebida de Inteligencia Artificial (detección perimetral, cruce de línea, lectura de placas LPR y reconocimiento facial).",
+            puntos:[
+              "Cámaras IP domo, bullet, PTZ industriales y térmicas",
+              "Cámaras IP domo, bullet, PTZ industriales y térmicas",
+              "Grabadores NVR redundantes y respaldo sincronizado en la nube",
+              "Monitoreo centralizado local y acceso mediante app móvil"    
+            ]
+          },
+          {
+            codigo:"Ti.04",
+            titulo:"Servicios Cloud, Microsoft 365 & Servidores",
+            descripcion:"Implementación, migración y administración de entornos en la nube. Configuración corporativa de Microsoft 365, Google Workspace, servidores virtuales en AWS/Azure y respaldos automatizados.",
+            puntos:[
+              "Despliegue de Microsoft 365 y correo corporativo seguro",
+              "Servidores en la nube (AWS / Azure) y almacenamiento híbrido",
+              "Políticas de respaldo automatizado contra pérdidas y ransomware",
+              "Políticas de respaldo automatizado contra pérdidas y ransomware"
+            ]
+           },
+           {
+            codigo:"Ti.05",
+            titulo:"Redes Empresariales, Wi-Fi 6 & Enlaces",
+            descripcion:"Despliegue de redes corporativas gestionadas. Conmutación L2/L3 con soporte PoE+, segmentación en VLANs, QoS para voz/video, Wi-Fi 6 industrial con roaming fluido y enlaces de antenas punto a punto.",
+            puntos:[
+              "Site survey térmico de radiofrecuencia (RF)",
+              "Enlaces inalámbricos punto a punto para conectar bodegas",
+              "Segmentación lógica de tráfico y red aislada para visitas",
+              "Controladores de red unificados con gestión en la nube"
+
+            ]
+           },
+           {
+            codigo:"Ti.05",
+            titulo:"Centros de Cómputo (MDF/IDF), Control de Acceso & Pólizas TI",
+            descripcion:"Acondicionamiento de sites, gabinetes rack de 19, sistemas UPS online de doble conversión, terminales biométricas faciales de acceso, barreras vehiculares y pólizas de soporte con SLA formal.",
+            puntos:[
+              "Racks, organizadores de cable y energía regulada por UPS",
+              "Control de acceso biométrico facial y torniquetes peatonales",
+              "Pólizas de mantenimiento preventivo y soporte técnico",
+              "Respaldo empresarial bajo registro oficial REPSE 34790"
+            ] 
+          },
+          
+        ]
+      }
     },
     civil: {
       codigo: "ESPECIALIDAD 05",
@@ -218,7 +461,80 @@ document.addEventListener("DOMContentLoaded", () => {
         "Dirección de obra y control de presupuestos",
         "Levantamientos técnicos y dictámenes"
       ],
-      catalogo: null
+      catalogo: {
+        tituloCatalogo:"Soluciones en Ingeniería Civil y Edificación",
+        subtituloCatalogo:"Equipo multidisciplinario de directores de obra, calculistas, topógrafos y maestros de obra certificados con maquinaria pesada propia.",
+        items:[
+          {
+            codigo:"Civil.01",
+            titulo:"Construcción de Naves Industriales, Bodegas & Acero",
+            descripcion:"Construcción de Naves Industriales, Bodegas & Acero",
+            puntos:[
+              "Soldaduras calificadas e inspección por ultrasonido/líquidos penetrantes",
+              "Cubiertas y techumbres industriales con lámina KR-18 y aislamiento",
+              "Muros prefabricados de concreto y paneles aislantes tipo sándwich",
+              "Muros prefabricados de concreto y paneles aislantes tipo sándwich"
+            ]
+          },
+          {
+            codigo:"Civil.02",
+            titulo:"Cimentaciones & Estructuras de Concreto",
+            descripcion:"Cimentaciones superficiales y profundas (zapatas aisladas y corridas, losas de cimentación, pilotes y pilas de cimentación). Estructuras de concreto armado coladas en sitio o prefabricadas.",
+            puntos:[
+              "Concretos f'c 250 a 400 kg/cm² con aditivos plastificantes",
+              "Cimbras metálicas y fenólicas para acabados aparentes",
+              "Pruebas de revenimiento y resistencia a la compresión en laboratorio",
+              "Muros de contención y estabilización de taludes"
+            ]
+          },
+          {
+            codigo:"Civil.03",
+            titulo:"Modelado BIM 3D & Estudios de Ingeniería",
+            descripcion:"Ingeniería de detalle bajo metodología BIM (Building Information Modeling). Detección temprana de interferencias entre estructura e instalaciones MEP, cuantificación volumétrica precisa y memorias de cálculo.",
+           puntos:[
+            "Modelado en Revit, Navisworks y Tekla Structures",
+            "Estudios de mecánica de suelos y geotecnia",
+            "Análisis sísmico tridimensional con software ETABS/SAP2000",
+            "Levantamientos topográficos con dron y estación total"
+           ]
+          },
+          {
+            codigo:"Civil.04",
+            titulo:"Patios de Maniobra, Pisos Industriales, Banquetas & Rampas",
+            descripcion:"Terracerías, pavimentaciones de alta especificación y obra civil exterior. Construcción de pisos industriales con acabado pulido epóxico, patios de maniobra de concreto hidráulico MR y rampas de carga.",
+            puntos:[
+              "Pavimentos de concreto MR (módulo de ruptura) para tránsito pesado",
+              "Rampas de carga/descarga y andenes con niveladores",
+              "Banquetas, guarniciones y sistemas de drenaje pluvial superficial",
+              "Compactación controlada según norma Proctor (95% - 98%)"
+            ]
+          },
+          {
+            codigo:"Civil.05",
+            titulo:"Supervisión Técnica & Gestión de Obra (Project Management)",
+            descripcion:"Administración profesional de proyectos conforme al estándar PMI. Aseguramiento de calidad en materiales, control de estimaciones, cumplimiento de calendario de obra y gestión de contratistas.",
+            puntos:[
+              "Informes semanales con curvas S de avance físico-financiero",
+              "Firma de Director Responsable de Obra (DRO) y Corresponsables",
+              "Gestión de licencias y permisos municipales",
+              "Auditorías de calidad y seguridad en sitio"
+
+            ]
+          },
+          {
+            codigo:"Civil.06",
+            titulo:"Edificación Comercial & Corporativa",
+            descripcion:"Construcción de edificios de oficinas, plazas comerciales y centros de distribución. Coordinación integral llave en mano que integra la obra civil con las instalaciones electromecánicas de LEBAREF.",
+            puntos:[
+              "Fachadas ventiladas, cancelerías y muros cortina de cristal",
+              "Interiores diáfanos con losas postensadas de grandes claros",
+              "Coordinación llave en mano: Civil + Eléctrico + HVAC + TI",
+              "Entrega final limpia lista para operar (Turnkey)"
+            ]
+          }
+           
+        ]
+      }
     },
     remodelacion: {
       codigo: "ESPECIALIDAD 06",
