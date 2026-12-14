@@ -362,11 +362,20 @@
                         </div>
 
                         <label for="archivoImagenes" class="visita-upload">
-                            <input id="archivoImagenes" type="file" accept=".jpg,.jpeg,.png,.webp" multiple hidden />
+                            <input id="archivoImagenes" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
                             <span class="visita-upload-plus">+</span>
                             <span class="visita-upload-texts">
                                 <strong>Subir una o varias imágenes</strong>
                                 <small id="nombreArchivos">JPG, PNG o WEBP · Máx. 10 MB</small>
+                            </span>
+                        </label>
+
+                        <label for="archivoCamara" class="visita-upload visita-upload-camara">
+                            <input id="archivoCamara" type="file" accept="image/*" capture="environment" hidden />
+                            <span class="visita-upload-plus" aria-hidden="true">📷</span>
+                            <span class="visita-upload-texts">
+                                <strong>Tomar foto con la cámara</strong>
+                                <small>Disponible en celulares y tabletas</small>
                             </span>
                         </label>
 
