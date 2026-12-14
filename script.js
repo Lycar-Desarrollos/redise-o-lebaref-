@@ -1,8 +1,58 @@
 document.addEventListener("DOMContentLoaded", () => {
+
   /* Parte de la especialidades */
   const grid = document.getElementById("capacidadesGrid");
   const detallePanel = document.getElementById("detalleEspecialidad");
   const cards = document.querySelectorAll(".especialidad-card");
+
+
+  /* ==========================================
+     VALIDACIÓN DEL FORMULARIO Y BOTÓN CALENDARIO
+  ========================================== */
+
+  const formulario = document.getElementById("formVisitaTecnica");
+  const botonCalendario = document.getElementById("btnAbrirCalendario");
+  const resumenFechaHora = document.getElementById("resumenFechaHora");
+
+  if (formulario && botonCalendario) {
+
+    const camposObligatorios = [
+      "nombreCompleto",
+      "empresa",
+      "correo",
+      "telefono",
+      "especialidad",
+      "direccion",
+      "descripcion"
+    ];
+
+    function validarFormularioVisita() {
+
+      const formularioCompleto = camposObligatorios.every(id => {
+        const campo = document.getElementById(id);
+
+        return campo &&
+          campo.value.trim() !== "" &&
+          campo.checkValidity();
+      });
+
+      botonCalendario.style.display = formularioCompleto ? "" : "none";
+
+      if (resumenFechaHora) {
+        resumenFechaHora.textContent = formularioCompleto
+          ? "Elige fecha y hora para tu visita"
+          : "Completa tus datos para continuar";
+      }
+    }
+
+    formulario.addEventListener("input", validarFormularioVisita);
+    formulario.addEventListener("change", validarFormularioVisita);
+
+    validarFormularioVisita();
+  }
+
+
+  /* PARTE ORIGINAL DE ESPECIALIDADES */
 
   if (!grid || !detallePanel || !cards.length) return;
 
@@ -772,3 +822,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
+
+
+
+ 

@@ -2257,3 +2257,225 @@ body::after {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   AJUSTES RESPONSIVOS FINALES (EVITAR QUE SE VEA APRETADO EN MÓVIL/TABLET)
+   ========================================================================== */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Evita que grids o flex items empujen el ancho de la pantalla */
+.capacidades-section,
+.capacidades-grid,
+.portafolio-section,
+.cumplimientos-grid,
+.detalle-especialidad,
+.detalle-catalogo-panel,
+.catalogo-grid-operativo,
+.clientes-section,
+.visita-section,
+.visita-shell,
+.visita-grid-2 {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Tablets y pantallas medianas */
+@media (max-width: 1100px) {
+  #portafolio.portafolio-section {
+    padding: 40px 18px 56px !important;
+  }
+
+  #portafolio .cumplimientos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+/* Celulares y pantallas pequeñas */
+@media (max-width: 680px) {
+  .capacidades-section {
+    margin: 24px auto 44px;
+    padding: 0 14px;
+  }
+
+  .capacidades-header,
+  .portafolio-header,
+  .clientes-header {
+    margin-bottom: 22px;
+  }
+
+  .capacidades-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .especialidad-card {
+    min-height: auto;
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+
+  .card-top {
+    margin-bottom: 24px;
+  }
+
+  .card-body {
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+  }
+
+  .especialidad-card::before {
+    font-size: 1.9rem;
+  }
+
+  /* Cumplimientos: 1 columna amplia con buen aire y padding */
+  #portafolio.portafolio-section {
+    width: calc(100% - 28px) !important;
+    margin: 24px auto 40px !important;
+    padding: 28px 14px 36px !important;
+    border-radius: 20px !important;
+  }
+
+  #portafolio .portafolio-title {
+    font-size: 1.85rem !important;
+  }
+
+  #portafolio .cumplimientos-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  #portafolio .cumplimientos-body {
+    padding: 24px 18px !important;
+    border-radius: 18px !important;
+  }
+
+  #portafolio .cumplimiento-title {
+    font-size: 1.05rem !important;
+  }
+
+  #portafolio .cumplimientos-body p {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Panel de detalle y catálogo */
+  .detalle-especialidad {
+    position: static;
+    left: auto;
+    transform: none;
+    width: calc(100% - 28px);
+    margin: 16px auto 28px;
+    padding: 20px 14px;
+    border-radius: 20px;
+  }
+
+  @keyframes aparecerDetalle {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .detalle-catalogo-panel {
+    margin-top: 20px;
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  .catalogo-grid-operativo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .catalogo-tarjeta-operativa {
+    min-height: auto;
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+
+  /* Carrusel de clientes y footer */
+  .clientes-section {
+    width: calc(100% - 28px);
+    margin: 24px auto 40px;
+    padding: 28px 14px;
+    border-radius: 20px;
+  }
+
+  .lebaref-footer-bar {
+    padding: 18px 16px;
+  }
+
+  .lebaref-logo-card-img {
+    height: 84px;
+    max-width: 180px;
+  }
+}
+
+
+/*REDES SOCIALES DE  INSTAGRAM Y FACEBOOK*/
+
+.redes-flotantes {
+  position: fixed;
+  right: 18px;
+  bottom: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.red-flotante-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(7, 23, 43, 0.24);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.red-flotante-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 14px 28px rgba(7, 23, 43, 0.32);
+}
+
+.red-flotante-btn svg {
+  pointer-events: none;
+  display: block;
+}
+
+.red-flotante-btn--ig {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+}
+
+.red-flotante-btn--fb {
+  background: #1877f2;
+}
+
+@media (max-width: 768px) {
+  .redes-flotantes {
+    right: 12px;
+    bottom: 16px;
+    gap: 8px;
+  }
+
+  .red-flotante-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
