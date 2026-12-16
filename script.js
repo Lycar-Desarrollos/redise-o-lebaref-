@@ -1118,31 +1118,127 @@ document.addEventListener("DOMContentLoaded", () => {
     mostrarConfirmacionCita(fechaTexto, horaSeleccionada);
   });
 
+  
+})();
+
+
+  
+(() => {
+  const form = document.getElementById('formVisitaTecnica');
+  const inputArchivos = document.getElementById('archivoImagenes');
+  const previewImagenes = document.getElementById('previewImagenes');
+  const nombreArchivos = document.getElementById('nombreArchivos');
+  const mensajeEstado = document.getElementById('mensajeEstadoVisita');
+
+  let archivosSeleccionados = [];
+  const MAX_BYTES = 10 * 1024 * 1024;
+  const TIPOS_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp'];
+
+  function mostrarMensaje(texto) {
+    if (mensajeEstado) {
+      mensajeEstado.textContent = texto;
+    }
+  }
+
+  function actualizarTextoArchivos() {
+    if (!nombreArchivos) return;
+    nombreArchivos.textContent = archivosSeleccionados.length
+      ? `${archivosSeleccionados.length} imagen(es) seleccionada(s)`
+      : 'JPG, PNG o WEBP · Máx. 10 MB';
+  }
+
+  function renderPreview() {
+    if (!previewImagenes) return;
+    previewImagenes.innerHTML = '';
+
+    archivosSeleccionados.forEach((file, index) => {
+      const url = URL.createObjectURL(file);
+
+      const item = document.createElement('div');
+      item.className = 'preview-item';
+
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = file.name;
+      img.className = 'preview-item-img';
+      img.onload = () => URL.revokeObjectURL(url);
+
+      const btnQuitar = document.createElement('button');
+      btnQuitar.type = 'button';
+      btnQuitar.className = 'preview-quitar';
+      btnQuitar.setAttribute('aria-label', `Quitar ${file.name}`);
+      btnQuitar.textContent = '✕';
+
+      btnQuitar.addEventListener('click', () => {
+        archivosSeleccionados.splice(index, 1);
+        actualizarTextoArchivos();
+        renderPreview();
+        mostrarMensaje('');
+      });
+
+      const nombre = document.createElement('span');
+      nombre.className = 'preview-item-span';
+      nombre.title = file.name;
+      nombre.textContent = file.name;
+
+      item.append(img, btnQuitar, nombre);
+      previewImagenes.appendChild(item);
+    });
+  }
+
   inputArchivos?.addEventListener('change', () => {
     const nuevos = Array.from(inputArchivos.files || []);
     if (!nuevos.length) return;
 
-    const maxBytes = 10 * 1024 * 1024;
-    const validos = nuevos.filter((f) => f.size <= maxBytes);
-    const rechazados = nuevos.filter((f) => f.size > maxBytes);
+    const rechazadosTipo = [];
+    const rechazadosTamano = [];
 
-    validos.forEach((file) => {
+    nuevos.forEach((file) => {
+      if (!TIPOS_PERMITIDOS.includes(file.type)) {
+        rechazadosTipo.push(file.name);
+        return;
+      }
+      if (file.size > MAX_BYTES) {
+        rechazadosTamano.push(file.name);
+        return;
+      }
+
       const yaExiste = archivosSeleccionados.some(
         (item) =>
           item.name === file.name &&
           item.size === file.size &&
           item.lastModified === file.lastModified
       );
+
       if (!yaExiste) {
         archivosSeleccionados.push(file);
       }
     });
 
     actualizarTextoArchivos();
+    renderPreview();
     inputArchivos.value = '';
 
-    if (rechazados.length) {
-      alert(`Superan el límite de 10 MB: ${rechazados.map((f) => f.name).join(', ')}`);
+    const avisos = [];
+    if (rechazadosTamano.length) {
+      avisos.push(`Superan 10 MB: ${rechazadosTamano.join(', ')}`);
     }
+    if (rechazadosTipo.length) {
+      avisos.push(`Formato no permitido: ${rechazadosTipo.join(', ')}`);
+    }
+    mostrarMensaje(avisos.join(' · '));
+  });
+
+  // Ejemplo de cómo adjuntar las imágenes al enviar el formulario con FormData
+  form?.addEventListener('submit', (e) => {
+    const formData = new FormData(form);
+    // Elimina si quedó algo residual en el input y agrega el arreglo real
+    formData.delete('archivoImagenes');
+    archivosSeleccionados.forEach((file) => {
+      formData.append('imagenes[]', file, file.name);
+    });
+
+    // Aquí puedes enviar `formData` mediante fetch(...)
+    // e.preventDefault();
   });
 })();
