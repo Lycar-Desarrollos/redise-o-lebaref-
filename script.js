@@ -715,30 +715,72 @@ document.addEventListener("DOMContentLoaded", () => {
            </div>`
         : "";
 
-      const iconosHighlight = {
+        const listaHighlights = Array.isArray(data?.highlights)
+        ? data.highlights
+        : Array.isArray(data?.items)
+          ? data.items
+          : [];
+
+      const iconosEspMap = {
         ventilador: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6zm-1.4-1.1c-.4-2.8 1.4-5.6 4.1-6.1 2.2-.4 4.1 1.3 3.7 3.5-.3 1.7-1.7 2.9-3.4 3.1l-4.4-.5zm4.4 2.3c2.8-.4 5.6 1.4 6.1 4.1.4 2.2-1.3 4.1-3.5 3.7-1.7-.3-2.9-1.7-3.1-3.4l.5-4.4zm-1.2 4.4c.4 2.8-1.4 5.6-4.1 6.1-2.2.4-4.1-1.3-3.7-3.5.3-1.7 1.7-2.9 3.4-3.1l4.4.5zm-4.4-2.3c-2.8.4-5.6-1.4-6.1-4.1-.4-2.2 1.3-4.1 3.5-3.7 1.7.3 2.9 1.7 3.1 3.4l-.5 4.4z"/></svg>`,
         hoja: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19.5 4.5C12.5 4.5 6.5 9.2 5.2 15.8L3 18l1.4 1.4 2.2-2.2c1.6.5 3.3.8 5.1.8 5.2 0 9.3-4.2 9.3-9.3V4.5h-1.5zm-1.5 3.2c0 3.9-3.1 7-7 7-1.2 0-2.4-.3-3.4-.8l6.2-6.2-1.4-1.4-6.2 6.2c.9-4.1 4.6-7 8.9-7h2.7v2z"/></svg>`,
         aire: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h9a2 2 0 1 1-2 2"/></svg>`,
-        herramienta: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M22.7 19l-6.4-6.4c.7-1.7.3-3.8-1.1-5.2-1.5-1.5-3.7-1.9-5.6-1.1l3.1 3.1-2.1 2.1-3.1-3.1c-.8 1.9-.4 4.1 1.1 5.6 1.4 1.4 3.5 1.8 5.2 1.1l6.4 6.4c.4.4 1 .4 1.4 0l1.1-1.1c.4-.4.4-1 0-1.3z"/></svg>`
+        herramienta: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M22.7 19l-6.4-6.4c.7-1.7.3-3.8-1.1-5.2-1.5-1.5-3.7-1.9-5.6-1.1l3.1 3.1-2.1 2.1-3.1-3.1c-.8 1.9-.4 4.1 1.1 5.6 1.4 1.4 3.5 1.8 5.2 1.1l6.4 6.4c.4.4 1 .4 1.4 0l1.1-1.1c.4-.4.4-1 0-1.3z"/></svg>`,
+        rayo: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>`,
+        escudo: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3.5v6.2c0 5.1-3.4 9.7-8 11.3-4.6-1.6-8-6.2-8-11.3V5.5L12 2z"/></svg>`,
+        grafica: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>`,
+        checkSello: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.2 3.3-.4.8 3.2 2.9 1.6-1.4 3 1.4 3-2.9 1.6-.8 3.2-3.3-.4L12 22l-2.4-2.2-3.3.4-.8-3.2L2.6 15.2l1.4-3-1.4-3 2.9-1.6.8-3.2 3.3.4L12 2zm-1 12.6l5.3-5.3-1.4-1.4-3.9 3.9-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>`,
+        gota: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5C12 2.5 5 10.3 5 15.2A7 7 0 0 0 19 15.2c0-4.9-7-12.7-7-12.7z"/></svg>`,
+        bomba: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>`,
+        incendio: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2c1.5 3.2 5 5.4 5 10a5 5 0 1 1-10 0c0-2.5 1.2-4.6 2.5-6.2.2 1.7 1.1 2.7 2 2.7.5 0 .5-4.5.5-4.5z"/></svg>`,
+        ondas: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 8c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-2"/><path d="M2 14c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-2"/><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-2"/></svg>`,
+        red: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="3" y="17" width="6" height="5" rx="1"/><rect x="15" y="17" width="6" height="5" rx="1"/><path d="M12 7v5m-6 5v-3h12v3"/></svg>`,
+        servidor: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="#fff"/><circle cx="7" cy="17" r="1" fill="#fff"/></svg>`,
+        cubo: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 2.3L5.4 8 12 11.7 18.6 8 12 4.3z"/></svg>`,
+        casco: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 4a8 8 0 0 0-8 7v2h16v-2a8 8 0 0 0-8-7zm-9 11h18v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V15z"/></svg>`,
+        rodillo: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 4h12v5H4V4zm12 2.5h3v6.5h-8V15h2v7h-2v-5H9v-4h8V6.5z"/></svg>`,
+        reloj: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+        calendario: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 7H5v11h14V9z"/></svg>`
       };
 
-      const iconosPorIndice = [
-        iconosHighlight.ventilador,
-        iconosHighlight.hoja,
-        iconosHighlight.aire,
-        iconosHighlight.herramienta
-      ];
+      const refEsp = `${data?.id || ""} ${data?.slug || ""} ${data?.clave || ""} ${data?.codigo || ""} ${data?.titulo || ""}`
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
 
-      const highlightsHtml = Array.isArray(data.highlights) && data.highlights.length
-        ? `<div class="detalle-highlights">
-             ${data.highlights.map((tag, idx) => {
-          const texto = typeof tag === "object" && tag !== null ? tag.texto : tag;
-          const iconoClave = typeof tag === "object" && tag !== null ? tag.icono : null;
-          const svgIcono = (iconoClave && iconosHighlight[iconoClave]) || iconosPorIndice[idx % iconosPorIndice.length];
-          return `<span class="detalle-chip"><span class="detalle-chip-icon">${svgIcono}</span><span>${texto}</span></span>`;
-        }).join("")}
-           </div>`
+      let espActiva = "hvac";
+      let clavesEsp = ["ventilador", "hoja", "aire", "herramienta"];
+      if (refEsp.includes("hvac") || refEsp.includes("aire") || refEsp.includes("termica")) {
+        espActiva = "hvac";
+        clavesEsp = ["ventilador", "hoja", "aire", "herramienta"];
+      } else if (refEsp.includes("electri") || refEsp.includes("tension") || refEsp.includes("potencia")) {
+        espActiva = "electricidad";
+        clavesEsp = ["rayo", "escudo", "grafica", "checkSello"];
+      } else if (refEsp.includes("hidro") || refEsp.includes("hidraul") || refEsp.includes("fluidos")) {
+        espActiva = "hidrosanitaria";
+        clavesEsp = ["gota", "bomba", "incendio", "ondas"];
+      } else if (refEsp.includes("ti") || refEsp.includes("tecnolog") || refEsp.includes("infraestructura")) {
+        espActiva = "ti";
+        clavesEsp = ["checkSello", "red", "escudo", "servidor"];
+      } else if (refEsp.includes("civil") || refEsp.includes("estructur") || refEsp.includes("obra")) {
+        espActiva = "civil";
+        clavesEsp = ["cubo", "casco", "grafica", "escudo"];
+      } else if (refEsp.includes("remodel") || refEsp.includes("manten") || refEsp.includes("interior")) {
+        espActiva = "remodelacion";
+        clavesEsp = ["reloj", "rodillo", "aire", "calendario"];
+      }
+
+      const highlightsHtml = listaHighlights.length
+        ? `<div class="detalle-highlights">${listaHighlights.map((tag, idx) => {
+            const texto = typeof tag === "object" && tag !== null ? (tag.texto ?? "") : tag;
+            const iconoTag = typeof tag === "object" && tag !== null ? tag.icono : null;
+            const claveFinal = (iconoTag && iconosEspMap[iconoTag]) ? iconoTag : clavesEsp[idx % clavesEsp.length];
+            const svg = iconosEspMap[claveFinal] || iconosEspMap.ventilador;
+            return `<span class="detalle-chip"><span class="detalle-chip-icon">${svg}</span><span>${texto}</span></span>`;
+          }).join("")}</div>`
         : "";
+
+      detallePanel.setAttribute("data-esp", espActiva);
 
       detallePanel.innerHTML = `
         <div class="detalle-top">
@@ -765,7 +807,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="detalle-catalogo-panel" id="detalleCatalogoPanel" hidden>
           ${construirCatalogoHtml(data)}
         </div>
-      `;
+      `;      
+ 
 
       setTimeout(() => {
         grid.classList.add("is-collapsed");
@@ -1121,7 +1164,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
 })();
 
-
+/*FUNCIONAMIENTO DE LA PARTE DE PODER SUBIR IMAGENES Y PODER VER LAS IMAGENES QUE SE SUBEN*/
   
 (() => {
   const form = document.getElementById('formVisitaTecnica');
